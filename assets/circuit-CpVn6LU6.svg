@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="158 35 47 67" width="47" height="67" fill="none" role="img" aria-label="Perangkat Terminal Investigasi Motherboard">
+  <defs>
+    <!-- Dramatic warm desk-lamp rim light from top-left -->
+    <linearGradient id="pcb-base" x1="0" y1="0" x2="220" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222524"/>
+      <stop offset="48%" stop-color="#141615"/>
+      <stop offset="100%" stop-color="#0b0c0c"/>
+    </linearGradient>
+
+    <linearGradient id="lamp-rim" x1="0" y1="0" x2="180" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffdc94" stop-opacity="0.34"/>
+      <stop offset="35%" stop-color="#d49553" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="copper-trace" x1="0" y1="0" x2="220" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e3a464"/>
+      <stop offset="50%" stop-color="#b87333"/>
+      <stop offset="100%" stop-color="#7c471b"/>
+    </linearGradient>
+
+    <linearGradient id="bezel-grad" x1="22" y1="18" x2="156" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2c2d2c"/>
+      <stop offset="100%" stop-color="#121313"/>
+    </linearGradient>
+
+    <radialGradient id="screen-glow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1b241f"/>
+      <stop offset="70%" stop-color="#0d1210"/>
+      <stop offset="100%" stop-color="#060807"/>
+    </radialGradient>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.22"/>
+    </pattern>
+
+    <linearGradient id="glass-sheen" x1="31" y1="25" x2="151" y2="109" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffdc94" stop-opacity="0.09"/>
+      <stop offset="32%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Motherboard PCB -->
+  <rect x="4" y="4" width="212" height="140" rx="8" fill="url(#pcb-base)" stroke="#38322c" stroke-width="1.5"/>
+  <!-- Warm top-left desk lamp specular rim -->
+  <rect x="4" y="4" width="212" height="140" rx="8" fill="url(#lamp-rim)"/>
+  <path d="M12 5.5 H204 M5.5 12 V132" stroke="#ffdc94" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- Copper PCB Traces (Jalur Tembaga) -->
+  <g stroke="url(#copper-trace)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <!-- Left edge traces -->
+    <path d="M14 26 H22 L28 32"/>
+    <path d="M14 42 H20 L26 48"/>
+    <path d="M14 102 H24 L30 96"/>
+    <!-- Bottom bus traces -->
+    <path d="M36 126 V134 H72 L78 128"/>
+    <path d="M52 126 V138 H98"/>
+    <path d="M112 126 L118 132 H152"/>
+    <!-- Right side traces to MCU & pins -->
+    <path d="M156 36 H172 L178 42 V54"/>
+    <path d="M156 48 H166 L172 54"/>
+    <path d="M156 88 H168 L174 82"/>
+    <path d="M156 102 H182 L188 96 V82"/>
+    <path d="M188 68 H204"/>
+    <path d="M196 112 V128 H172"/>
+  </g>
+
+  <!-- Copper Solder Vias & Pads -->
+  <g fill="#d9924c" stroke="#4a2a0e" stroke-width="0.8">
+    <circle cx="14" cy="26" r="2.2"/>
+    <circle cx="14" cy="42" r="2.2"/>
+    <circle cx="14" cy="102" r="2.2"/>
+    <circle cx="98" cy="138" r="2.2"/>
+    <circle cx="152" cy="132" r="2.2"/>
+    <circle cx="204" cy="68" r="2.2"/>
+    <circle cx="172" cy="128" r="2.2"/>
+    <circle cx="196" cy="112" r="2.2"/>
+  </g>
+
+  <!-- Gold/Copper Edge Connector Pins (Bottom-Right) -->
+  <g fill="#d49553">
+    <rect x="130" y="139" width="5" height="5" rx="0.8"/>
+    <rect x="138" y="139" width="5" height="5" rx="0.8"/>
+    <rect x="146" y="139" width="5" height="5" rx="0.8"/>
+    <rect x="154" y="139" width="5" height="5" rx="0.8"/>
+  </g>
+
+  <!-- Corner Mounting Screws -->
+  <g>
+    <circle cx="13" cy="13" r="4" fill="#2a2c2b" stroke="#57534e" stroke-width="0.9"/>
+    <path d="M11 13 H15 M13 11 V15" stroke="#111" stroke-width="1"/>
+    <circle cx="207" cy="13" r="4" fill="#2a2c2b" stroke="#57534e" stroke-width="0.9"/>
+    <path d="M205 13 H209 M207 11 V15" stroke="#111" stroke-width="1"/>
+    <circle cx="13" cy="135" r="4" fill="#2a2c2b" stroke="#57534e" stroke-width="0.9"/>
+    <path d="M11 135 H15 M13 133 V137" stroke="#111" stroke-width="1"/>
+    <circle cx="207" cy="135" r="4" fill="#2a2c2b" stroke="#57534e" stroke-width="0.9"/>
+    <path d="M205 135 H209 M207 133 V137" stroke="#111" stroke-width="1"/>
+  </g>
+
+  <!-- MCU IC Chip on Right Motherboard -->
+  <g>
+    <rect x="167" y="56" width="29" height="28" rx="2.5" fill="#000000" opacity="0.65"/>
+    <!-- IC Pins -->
+    <g fill="#c98847">
+      <rect x="171" y="51" width="3" height="4"/>
+      <rect x="177" y="51" width="3" height="4"/>
+      <rect x="183" y="51" width="3" height="4"/>
+      <rect x="189" y="51" width="3" height="4"/>
+      <rect x="171" y="81" width="3" height="4"/>
+      <rect x="177" y="81" width="3" height="4"/>
+      <rect x="183" y="81" width="3" height="4"/>
+      <rect x="189" y="81" width="3" height="4"/>
+    </g>
+    <!-- IC Body -->
+    <rect x="167" y="54" width="29" height="28" rx="2.5" fill="#171918" stroke="#423d37" stroke-width="1"/>
+    <circle cx="172" cy="59" r="1.4" fill="#78716c"/>
+    <text x="181.5" y="69" text-anchor="middle" fill="#a8a29e" font-family="monospace" font-size="6" font-weight="700" letter-spacing="0.4">NULL</text>
+    <text x="181.5" y="76" text-anchor="middle" fill="#78716c" font-family="monospace" font-size="4.8">X86-M</text>
+  </g>
+
+  <!-- Capacitors / Resistors -->
+  <rect x="172" y="22" width="14" height="8" rx="2" fill="#292524" stroke="#b87333" stroke-width="1"/>
+  <rect x="190" y="22" width="12" height="8" rx="2" fill="#1f2421" stroke="#78716c" stroke-width="0.9"/>
+  <rect x="174" y="106" width="18" height="10" rx="1.5" fill="#24201d" stroke="#b87333" stroke-width="1"/>
+
+  <!-- Mini Screen Bezel -->
+  <rect x="24" y="18" width="134" height="106" rx="5" fill="url(#bezel-grad)" stroke="#44403c" stroke-width="1.2"/>
+  <!-- Recessed Mini Display -->
+  <rect x="31" y="25" width="120" height="84" rx="3" fill="url(#screen-glow)" stroke="#090a0a" stroke-width="1.5"/>
+  <rect x="31" y="25" width="120" height="84" rx="3" fill="url(#scanlines)"/>
+
+  <!-- Screen Header Bar -->
+  <rect x="32" y="26" width="118" height="14" rx="2" fill="#181c1a"/>
+  <text x="38" y="36" fill="#e7e5e4" font-family="monospace" font-size="8" font-weight="700" letter-spacing="0.6">TERM // V2</text>
+  <!-- Standby LED dot (warm ivory/amber by default; red only via CSS alarm overlay) -->
+  <circle cx="141" cy="33" r="2.8" fill="#e5c07b"/>
+
+  <!-- Screen Terminal Content (High Contrast & Readable on Mobile) -->
+  <text x="38" y="55" fill="#b8b2ab" font-family="monospace" font-size="8.6">agt@null:~$</text>
+  <text x="38" y="73" fill="#fafaf9" font-family="monospace" font-size="12" font-weight="700">&gt;_ BUKA</text>
+  <rect x="93" y="63" width="6.5" height="11" fill="#fafaf9" opacity="0.92"/>
+  <text x="38" y="92" fill="#b8b2ab" font-family="monospace" font-size="8" letter-spacing="0.4">KLIK / GESER</text>
+
+  <!-- Subtle diagonal glass sheen over recessed screen -->
+  <rect x="31" y="25" width="120" height="84" rx="3" fill="url(#glass-sheen)"/>
+
+  <!-- Bezel Bottom Silkscreen Label -->
+  <text x="91" y="119.5" text-anchor="middle" fill="#a8a29e" font-family="monospace" font-size="6.8" letter-spacing="1.1">POCKET-TTY · REV 2</text>
+</svg>
