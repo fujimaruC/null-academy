@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-intro="main">
   <head>
     <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; media-src &#39;self&#39;; font-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
     <meta name="referrer" content="no-referrer">
@@ -120,9 +120,40 @@
       }
     </style>
     <style>
-      body { margin: 0; background: #0c0806; }
+      /* The opening. It is plain HTML and CSS, so it plays while the game is still on its way; src/app/intro.ts ends it.
+         The slash of the N lies on the line that later cuts the screen: tan 22.56deg = 54 / 130, through 50% 44%. */
+      body { margin: 0; background: #000; }
+      html[data-intro] { background: #000 !important; }
       .boot { max-width: 60ch; padding: 22vh 24px 0; margin: 0 auto; color: #f5efe2; font: 500 17px/1.6 'Josefin Sans', system-ui, sans-serif; }
       .boot h1 { font: 400 2.5rem/1.1 'Anton', Impact, sans-serif; margin: 0 0 .5em; }
+      .intro { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; container-type: size; cursor: default; user-select: none; -webkit-user-select: none; }
+      .intro-lembar { position: absolute; inset: 0; background: #000; box-shadow: 0 0 0 60px #000; }
+      .intro-n { position: absolute; left: 50%; top: 44%; height: min(34cqh, 46cqw); transform: translate(-50%, -50%); overflow: visible; }
+      .intro-nama { position: absolute; left: 50%; top: calc(44% + min(34cqh, 46cqw) * .5 + 8cqh); width: min(76cqw, 58cqh); transform: translateX(-50%); overflow: hidden; }
+      .intro svg { display: block; fill: #fff; }
+      .intro-garis { position: absolute; left: calc(50% - 1.5px); top: calc(44% - 130cqmax); width: 3px; height: 260cqmax; background: #fff; rotate: -22.56deg; scale: 1 0; }
+      .intro-muat { position: absolute; left: 50%; bottom: 9cqh; width: 120px; height: 2px; margin-left: -60px; overflow: hidden; opacity: 0; animation: intro-tampak 300ms 3400ms forwards; }
+      .intro-muat::before { content: ''; position: absolute; inset: 0 60% 0 0; background: #fff; animation: intro-jalan 1100ms ease-in-out infinite alternate; }
+      .intro-lambat { position: absolute; inset: auto 0 calc(9cqh + 18px); margin: 0; padding: 0 24px; text-align: center; color: #b9b9b9; font: 500 16px/1.4 'Josefin Sans', system-ui, sans-serif; opacity: 0; animation: intro-tampak 300ms 9s forwards; }
+      @keyframes intro-tampak { to { opacity: 1; } }
+      @keyframes intro-jalan { from { transform: translateX(0); } to { transform: translateX(150%); } }
+      @media (prefers-reduced-motion: no-preference) {
+        [data-intro='main'] .intro-garis { animation: intro-tebas 420ms 220ms cubic-bezier(.7, 0, .2, 1) both; }
+        [data-intro='main'] .intro-miring { transform-box: fill-box; transform-origin: center; animation: intro-miring 260ms 430ms cubic-bezier(.16, 1, .3, 1) both; }
+        [data-intro='main'] .intro-kiri { animation: intro-kiri 230ms 760ms cubic-bezier(.5, 0, .1, 1) both; }
+        [data-intro='main'] .intro-kanan { animation: intro-kanan 230ms 760ms cubic-bezier(.5, 0, .1, 1) both; }
+        [data-intro='main'] .intro-n { animation: intro-hantam 420ms 930ms cubic-bezier(.16, 1, .3, 1); }
+        [data-intro='main'] .intro-kilat { animation: intro-kilat 520ms 930ms ease-out both; }
+        [data-intro='main'] .intro-nama path { animation: intro-naik 520ms calc(1120ms + var(--i) * 34ms) cubic-bezier(.16, 1, .3, 1) both; }
+      }
+      .intro-kilat { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 44%, #ffffff70, #ffffff14 38%, #0000 62%); }
+      @keyframes intro-tebas { 0% { scale: 1 0; } 45% { scale: 1 1; opacity: 1; } 100% { scale: 1 .04; opacity: 0; } }
+      @keyframes intro-miring { from { transform: scaleX(0); } }
+      @keyframes intro-kiri { from { transform: translateY(190px); opacity: 0; } }
+      @keyframes intro-kanan { from { transform: translateY(-190px); opacity: 0; } }
+      @keyframes intro-hantam { 0% { transform: translate(-50%, -50%) scale(1.13); } 22% { transform: translate(calc(-50% - 5px), calc(-50% + 4px)) scale(1.05); } 44% { transform: translate(calc(-50% + 3px), calc(-50% - 2px)) scale(1.02); } }
+      @keyframes intro-kilat { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes intro-naik { from { transform: translateY(112px); } }
     </style>
     <title>Null Academy | Latihan investigasi siber</title>
     <meta name="description" content="Latihan investigasi keamanan siber berbahasa Indonesia. Mulai dari enam kasus pengantar, lalu lanjut ke papan challenge. Gratis, tanpa akun." />
@@ -137,9 +168,9 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/null-academy/assets/index-InkKunTa.js"></script>
+    <script type="module" crossorigin src="/null-academy/assets/index-BjF8HpHn.js"></script>
     <link rel="stylesheet" crossorigin href="/null-academy/assets/index-l2JhmIua.css">
-    <link rel="modulepreload" crossorigin href="/null-academy/assets/start-Cvfg_Lnz.js">
+    <link rel="modulepreload" crossorigin href="/null-academy/assets/start-BMeywFoZ.js">
     <link rel="modulepreload" crossorigin href="/null-academy/assets/react-C_JW_Gx2.js">
     <link rel="modulepreload" crossorigin href="/null-academy/assets/useAccount-DEFdRfNj.js">
     <link rel="modulepreload" crossorigin href="/null-academy/assets/draft-BHgi6Tbu.js">
@@ -148,6 +179,33 @@
     <link rel="modulepreload" crossorigin href="/null-academy/assets/audio-mnfJeSQJ.js">
   </head>
   <body>
+    <div id="intro" class="intro" aria-hidden="true">
+      <div class="intro-lembar">
+        <div class="intro-kilat"></div>
+        <svg class="intro-n" viewBox="8 0 84 130">
+          <path class="intro-kiri" d="M8 13 34 75.6V130H8Z" />
+          <path class="intro-kanan" d="M92 117 66 54.4V0H92Z" />
+          <g transform="translate(50 65) skewX(22.557)"><rect class="intro-miring" x="-15" y="-80" width="30" height="160" /></g>
+        </svg>
+        <svg class="intro-nama" viewBox="0 -1 896 103">
+          <path style="--i: 0" d="M4.4 100V0H25L34.2 47.9V0H53.5V100H34L24 50V100Z" />
+          <path style="--i: 1" d="M107.5 100.9Q95 100.9 89.1 93.9Q83.2 86.9 83.2 73.2V0H102.6V72.4Q102.6 74.9 102.9 77.2Q103.2 79.5 104.2 81Q105.2 82.5 107.5 82.5Q109.8 82.5 110.9 81.1Q111.9 79.6 112.1 77.3Q112.4 74.9 112.4 72.4V0H131.8V73.2Q131.8 86.9 125.9 93.9Q120 100.9 107.5 100.9Z" />
+          <path style="--i: 2" d="M161.5 100V0H181.5V83H202.1V100Z" />
+          <path style="--i: 3" d="M229.8 100V0H249.8V83H270.3V100Z" />
+          <path style="--i: 4" d="M352.7 100 362.4 0H396.3L405.8 100H386.9L385.5 83.9H373.4L372.2 100ZM374.8 67.9H383.9L379.5 17H378.6Z" />
+          <path style="--i: 5" d="M457.2 100.9Q446.4 100.9 439.8 94.1Q433.1 87.4 433.1 75.2V29.1Q433.1 14.5 438.9 6.8Q444.7 -0.9 457.7 -0.9Q464.8 -0.9 470.3 1.7Q475.9 4.3 479 9.5Q482.2 14.7 482.2 22.6V39.9H462.3V25.1Q462.3 20.6 461.2 19.1Q460.1 17.5 457.7 17.5Q454.9 17.5 453.9 19.5Q453 21.5 453 24.9V74.9Q453 79.1 454.2 80.8Q455.4 82.5 457.7 82.5Q460.2 82.5 461.3 80.4Q462.3 78.3 462.3 74.9V56.9H482.5V75.9Q482.5 89 475.8 95Q469.2 100.9 457.2 100.9Z" />
+          <path style="--i: 6" d="M508.4 100 518 0H552L561.4 100H542.5L541.1 83.9H529.1L527.8 100ZM530.5 67.9H539.6L535.2 17H534.3Z" />
+          <path style="--i: 7" d="M589.6 100V0H617.1Q627.9 0 633.3 6Q638.8 12 638.8 23.5V70.3Q638.8 84.5 633.8 92.3Q628.8 100 616.4 100ZM609.7 82.3H613.2Q618.7 82.3 618.7 77V25.4Q618.7 20.4 617.3 18.9Q616 17.5 611.9 17.5H609.7Z" />
+          <path style="--i: 8" d="M669 100V0H709V19.3H689.3V38.8H708.2V57.6H689.3V80.5H710.3V100Z" />
+          <path style="--i: 9" d="M738.9 100V0H769.3L777.7 61L786.1 0H816.8V100H798.5V28L787 100H769.1L756.9 28V100Z" />
+          <path style="--i: 10" d="M859.8 100V67.1L843.8 0H863.6L869.2 33.9L874.8 0H894.6L878.6 67.1V100Z" />
+        </svg>
+      </div>
+      <div class="intro-garis"></div>
+      <p class="intro-lambat">Koneksinya lambat. Berkasnya masih diambil.</p>
+      <div class="intro-muat"></div>
+    </div>
+    <script src="/null-academy/pulih.js"></script>
     <div id="root">
       <main class="boot">
         <h1>Null Academy</h1>
@@ -156,7 +214,7 @@
           membocorkan dokumen. Enam berkas berantai sedang disiapkan di meja: pesan sandi, izin Drive,
           foto EXIF, email phishing, log jaringan, dan laporan akhir.
         </p>
-        <noscript><p>Aktifkan JavaScript di browser untuk membuka berkasnya.</p></noscript>
+        <noscript><style>.intro { display: none; }</style><p>Aktifkan JavaScript di browser untuk membuka berkasnya.</p></noscript>
       </main>
     </div>
   </body>
