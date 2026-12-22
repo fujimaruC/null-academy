@@ -1,0 +1,1 @@
+const r="null-academy:draft";function o(e){try{const t=JSON.parse(sessionStorage.getItem(r)??"null");if(!t||typeof t!="object")return"";const{k:n,v:s}=t;return n===e&&typeof s=="string"?s.slice(0,200):""}catch{return""}}function a(e,t){try{t?sessionStorage.setItem(r,JSON.stringify({k:e,v:t.slice(0,200)})):sessionStorage.removeItem(r)}catch{}}export{o as r,a as w};
