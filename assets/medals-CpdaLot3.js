@@ -1,0 +1,1 @@
+const e="/null-academy/assets/medali-ghost-DPfIatCu.webp",a="/null-academy/assets/medali-operative-BKjjZS1j.webp",s="/null-academy/assets/medali-rookie-Bx13RhrI.webp",o="/null-academy/assets/medali-shadow-feuKZbHt.webp",t={Rookie:s,Operative:a,Shadow:o,Ghost:e};export{t as M};
